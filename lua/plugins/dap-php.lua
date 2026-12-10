@@ -1,7 +1,6 @@
 return {
   {
     "mfussenegger/nvim-dap",
-    optional = true,
     dependencies = {
       "mason-org/mason.nvim",
     },
@@ -23,11 +22,15 @@ return {
           request = "launch",
           name = "Listen for Xdebug (DDEV)",
           port = 9003,
+          -- DDEV: Maps Docker /var/www/html to your local project root
           pathMappings = {
             ["/var/www/html"] = "${workspaceFolder}",
           },
+          log = true,
+          logLevel = vim.log.levels.DEBUG,
         },
       }
     end,
   },
 }
+
